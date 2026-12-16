@@ -15,7 +15,7 @@
       - MIT-licensed open source — full source at github.com/WheelUpLabs/winusbridge-scan
 
     What this is NOT:
-      - A fix. To remediate, see https://winusbridge.com
+      - A fix. It only reports what Windows logged.
       - Authoritative on remaining grace time. Windows tracks the 100hr+3reboot
         countdown internally and does not expose its exact state; this script
         reports the closest observable proxies.
@@ -261,7 +261,7 @@ if ($Json) {
         blocked_drivers     = $blockedDrivers
         events              = $resolved
         vulnerable_blocklist_hits = $vulnerableBlocklistHits.Count
-        documentation       = 'https://winusbridge.com'
+        documentation       = 'https://support.microsoft.com/en-us/windows/the-windows-driver-policy-ecd2a78c-750c-415d-93f2-e37302ce0443'
     }
     Write-Output ($payload | ConvertTo-Json -Depth 6)
     exit $exitCode
@@ -276,7 +276,7 @@ function Write-Section($title) {
 Write-Host ''
 Write-Host '┌─ winusbridge-scan ──────────────────────────────────────────┐' -ForegroundColor White
 Write-Host '│ Diagnose Windows Driver Policy enforcement on this system   │' -ForegroundColor White
-Write-Host '│ https://winusbridge.com                                     │' -ForegroundColor White
+Write-Host '│ github.com/WheelUpLabs/winusbridge-scan (no longer updated) │' -ForegroundColor White
 Write-Host '└─────────────────────────────────────────────────────────────┘' -ForegroundColor White
 
 Write-Section 'System'
@@ -321,10 +321,10 @@ if ($vulnerableBlocklistHits.Count -gt 0) {
 
 Write-Section 'Next steps'
 if ($exitCode -eq 0) {
-    Write-Host '  Bookmark winusbridge.com and re-run this script after the next monthly'
+    Write-Host '  Re-run this script after the next monthly'
     Write-Host '  Windows update — Microsoft adds drivers to the blocklist over time.'
 } else {
-    Write-Host '  Read about the WinUSB-rebind fix path at:  https://winusbridge.com'
+    Write-Host '  One possible fix path is a WinUSB rebind.'
     Write-Host ''
     Write-Host '  TL;DR — rebind the device to in-box winusb.sys + reimplement the vendor'
     Write-Host '  init in user mode. No kernel signing, no Secure Boot changes, no policy'
